@@ -7,15 +7,20 @@ import {
   Building2,
   CalendarCheck,
   CalendarDays,
-  WalletCards,
-  FileText,
-  Settings,
   ChevronDown,
   ClipboardList,
   UserRoundCog,
   FileCheck2,
-  Megaphone,
-  Calendar
+  Calendar,
+  DollarSign,
+  Wallet,
+  Calculator,
+  Clock,
+  FileText,
+  CreditCard,
+  BriefcaseBusiness,
+  ChartNoAxesCombined,
+  Settings2
 } from 'lucide-react'
 
 import { NavLink } from 'react-router-dom'
@@ -91,6 +96,63 @@ const NAV_ITEMS = [
     path: '/admin/all-holidays',
     icon: Calendar
   },
+  
+   {
+  label: 'Payroll Management',
+  icon: DollarSign,
+  children: [
+    {
+      label: 'Payroll Overview',
+      path: '/admin/payroll',
+      icon: LayoutDashboard
+    },
+    {
+      label: 'Employee Salary',
+      path: '/admin/employee-salary',
+      icon: Users
+    },
+    {
+      label: 'Salary Structure',
+      path: '/admin/salary-structure',
+      icon: Wallet
+    },
+    {
+      label: 'Monthly Payroll Processing',
+      path: '/admin/monthly-processing',
+      icon: Calculator
+    },
+    {
+      label: 'LOP & Overtime',
+      path: '/admin/lop-overtime',
+      icon: Clock
+    },
+    {
+      label: 'Payslip Management',
+      path: '/admin/payroll-payslips',
+      icon: FileText
+    },
+    {
+      label: 'Salary Disbursement',
+      path: '/admin/payroll-disbursement',
+      icon: CreditCard
+    },
+    {
+      label: 'Full & Final Settlement',
+      path: '/admin/full-final-settlement',
+      icon: BriefcaseBusiness
+    },
+    {
+      label: 'Payroll Reports',
+      path: '/admin/payroll-reports',
+      icon: ChartNoAxesCombined
+    },
+    {
+      label: 'Payroll Settings',
+      path: '/admin/payroll-settings',
+      icon: Settings2
+    }
+  ]
+}
 ]
 
 const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {

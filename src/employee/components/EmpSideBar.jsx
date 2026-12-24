@@ -8,7 +8,14 @@ import {
   CalendarDays,
   ChevronDown,
   CalendarSearch,
-  CalendarOff
+  CalendarOff,
+  FileText,
+  IndianRupee,
+  Landmark,
+  Receipt,
+  HandCoins,
+  BriefcaseBusiness,
+  Wallet
 } from 'lucide-react'
 
 import { NavLink } from 'react-router-dom'
@@ -51,11 +58,53 @@ const NAV_ITEMS = [
     icon: CalendarDays,
     path: '/employee/leave-requests'
   },
-  {
-    label: 'Pay Slips',
-    icon: CalendarCheck,
-    path: '/employee/salary'
-  },
+
+{
+  label: 'My Payroll',
+  icon: Wallet,
+  children: [
+    {
+      label: 'My Payroll Dashboard',
+      path: '/employee/payroll',
+      icon: LayoutDashboard
+    },
+    {
+      label: 'My Salary Details',
+      path: '/employee/salary-details',
+      icon: IndianRupee
+    },
+    {
+      label: 'My Salary Slips',
+      path: '/employee/salary-slips',
+      icon: FileText
+    },
+    {
+      label: 'My LOP',
+      path: '/employee/lop',
+      icon: CalendarDays
+    },
+    {
+      label: 'My Bank Details',
+      path: '/employee/bank-details',
+      icon: Landmark
+    },
+    {
+      label: 'My Tax & Deduction Details',
+      path: '/employee/tax-deductions',
+      icon: Receipt
+    },
+    {
+      label: 'My Reimbursement Requests',
+      path: '/employee/reimbursements',
+      icon: HandCoins
+    },
+    {
+      label: 'My Full & Final Settlement',
+      path: '/employee/final-settlement',
+      icon: BriefcaseBusiness
+    }
+  ]
+}
 ]
 
 const EmpSideBar = ({ sidebarOpen, setSidebarOpen }) => {

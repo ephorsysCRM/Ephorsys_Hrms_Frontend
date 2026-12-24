@@ -17,7 +17,17 @@ import {
   Megaphone,
   CalendarSearch,
   Calendar,
-  CalendarOff
+  CalendarOff,
+  Wallet2,
+  CalendarCheck2,
+  Layers,
+  Calculator,
+  Clock,
+  FileTextIcon,
+  Banknote,
+  HandCoins,
+  ChartNoAxesCombined,
+  ClipboardCheck
 } from 'lucide-react'
 
 import { NavLink, useLocation, useNavigate } from 'react-router-dom'
@@ -102,6 +112,62 @@ const HR_ITEMS = [
     path: '/hr/all-holidays',
     icon: Calendar
   },
+ {
+  label: 'PayRoll',
+  icon: CalendarCheck2,
+  children: [
+    {
+      label: 'Payroll Dashboard',
+      path: '/hr/payroll',
+      icon: LayoutDashboard
+    },
+    {
+      label: 'Employee Salary',
+      path: '/hr/employee-salary',
+      icon: Wallet2,
+    },
+    {
+      label: 'Salary Structure',
+      path: '/hr/salary-structure',
+      icon: Layers,
+    },
+    {
+      label: 'Monthly Payroll Preparation',
+      path: '/hr/monthly-payroll',
+      icon: Calculator,
+    },
+    {
+      label: 'LOP & Overtime Management',
+      path: '/hr/lop-overtime',
+      icon: Clock,
+    },
+    {
+      label: 'Payslip Generation & Distribution',
+      path: '/hr/payslip-generation',
+      icon: FileTextIcon,
+    },
+    {
+      label: 'Salary Disbursement Tracking',
+      path: '/hr/salary-disbursement',
+      icon: Banknote,
+    },
+    {
+      label: 'Full & Final Settlement Processing',
+      path: '/hr/final-settlement',
+      icon: HandCoins,
+    },
+    {
+      label: 'Payroll & Employee Reports',
+      path: '/hr/payroll-report',
+      icon: ChartNoAxesCombined,
+    },
+    {
+      label: 'Payroll Approval Requests',
+      path: '/hr/payroll-requests',
+      icon: ClipboardCheck,
+    },
+  ],
+},
 ]
 
 // =========================================================

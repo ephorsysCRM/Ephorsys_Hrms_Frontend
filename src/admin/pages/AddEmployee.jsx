@@ -317,23 +317,31 @@ export default function AddEmployee () {
   // STEPPER
   // =====================================================
 
-  const handleStepClick = stepIndex => {
-    if (stepIndex > activeStep) {
-      if (activeStep === 0) {
-        const errors = validateInfo(formData.basic)
+  // const handleStepClick = stepIndex => {
+  //   if (stepIndex > activeStep) {
+  //     if (activeStep === 0) {
+  //       const errors = validateInfo(formData.basic)
 
-        setValidationErrors(errors)
+  //       setValidationErrors(errors)
 
-        if (Object.keys(errors).length > 0) {
-          return
-        }
-      }
-    }
+  //       if (Object.keys(errors).length > 0) {
+  //         return
+  //       }
+  //     }
+  //   }
 
-    setValidationErrors({})
+  //   setValidationErrors({})
 
-    setActiveStep(stepIndex)
-  }
+  //   setActiveStep(stepIndex)
+  // }
+
+const handleStepClick = stepIndex => {
+  // Allow direct navigation without validation
+  setValidationErrors({})
+
+  setActiveStep(stepIndex)
+}
+
 
   // =====================================================
   // CREATE EMPLOYEE

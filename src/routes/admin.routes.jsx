@@ -21,6 +21,16 @@ import RegularizationRequests from '../admin/pages/RegularizationRequests'
 import AddLeave from '../admin/pages/AddLeave'
 import LeaveRequests from '../admin/pages/LeaveRequests'
 import Holiday from '../admin/pages/Holiday'
+import PayrollOverview from '../admin/pages/PayrollOverview'
+import PayrollSalary from '../admin/pages/PayrollSalary'
+import PayrollSalaryStructure from '../admin/pages/PayrollSalaryStructure'
+import PayrollMonthly from '../admin/pages/PayrollMonthly'
+import PayrollLopAndOvertime from '../admin/pages/PayrollLopAndOvertime'
+import PayrollPayslip from '../admin/pages/PayrollPayslip'
+import PayrollSalaryDistribution from '../admin/pages/PayrollSalaryDistribution'
+import PayrollFullFinalSettlement from '../admin/pages/PayrollFullFinalSettlement'
+import PayrollReport from '../admin/pages/PayrollReport'
+import PayrollSettings from '../admin/pages/PayrollSettings'
 
 const AdminRoutes = (
   <Route path='/'>
@@ -46,6 +56,17 @@ const AdminRoutes = (
         <Route path='departments/:id' element={<DepartmentView />} />
 
         <Route path='attendance' element={<Attendance />} />
+
+        <Route path='payroll' element={<PayrollOverview />} />
+        <Route path='employee-salary' element={<PayrollSalary />} />
+        <Route path='salary-structure' element={<PayrollSalaryStructure />} />
+        <Route path='monthly-processing' element={<PayrollMonthly />} />
+        <Route path='lop-overtime' element={<PayrollLopAndOvertime />} />
+        <Route path='payroll-payslips' element={<PayrollPayslip />} />
+        <Route path='payroll-disbursement' element={<PayrollSalaryDistribution />} />
+        <Route path='full-final-settlement' element={<PayrollFullFinalSettlement />} />
+        <Route path='payroll-reports' element={<PayrollReport />} />
+        <Route path='payroll-settings' element={<PayrollSettings />} />
 
         <Route
           path='regularization-requests'
