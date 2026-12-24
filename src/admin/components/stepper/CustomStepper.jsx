@@ -12,7 +12,6 @@ export default function CustomStepper({
           {steps.map((step, index) => {
             const isActive = index === activeStep;
             const isCompleted = index < activeStep;
-            const isDisabled = index > activeStep + 1;
 
             return (
               <div
@@ -26,7 +25,6 @@ export default function CustomStepper({
               >
                 <button
                   type="button"
-                  disabled={isDisabled}
                   onClick={() => onStepClick?.(index)}
                   aria-label={`Step ${index + 1}`}
                   aria-current={isActive ? "step" : undefined}
@@ -42,9 +40,7 @@ export default function CustomStepper({
                       ? "border-black bg-white text-black"
                       : "border-gray-300 bg-white text-gray-500",
 
-                    isDisabled
-                      ? "cursor-not-allowed opacity-50"
-                      : "cursor-pointer hover:bg-black hover:text-white"
+                    "cursor-pointer hover:bg-black hover:text-white"
                   )}
                 >
                   {isCompleted ? "✓" : index + 1}

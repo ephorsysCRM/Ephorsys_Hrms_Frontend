@@ -16,8 +16,18 @@ import PublicRoute from './PublicRoute'
 import EditEmployee from '../hr/pages/EditEmployee'
 import Attendance from '../hr/pages/Attendance'
 import LeaveManagement from '../hr/pages/LeaveManagement'
+
 import PayRoll from '../hr/pages/PayRoll'
-import PaySlips from '../hr/pages/PaySlips'
+import EmployeeSalary from '../hr/pages/EmployeeSalary'
+import SalaryStructure from '../hr/pages/SalaryStructure'
+import MonthlyPayroll from '../hr/pages/MonthlyPayroll'
+import LOPOvertimeManagement from '../hr/pages/LOPOvertimeManagement'
+import PayslipGenrateDistribute from '../hr/pages/PayslipGenrateDistribute'
+import SalaryDisbursementTracking from '../hr/pages/SalaryDisbursementTracking'
+import FinalSettlementProcessing from '../hr/pages/FinalSettlementProcessing'
+import PayRollEmployeeReports from '../hr/pages/PayRollEmployeeReports'
+import PayRollApprovalRequests from '../hr/pages/PayRollApprovalRequests'
+
 import Reports from '../hr/pages/Reports'
 import AttendanceRequests from '../hr/pages/AttendanceRequests'
 import AttendanceDetails from '../hr/pages/AttendanceDetails'
@@ -35,6 +45,7 @@ import RegularizationRequests from '../hr/pages/RegularizationRequests'
 import Regularization from '../employee/pages/Regularization'
 import EmpLeaveReq from '../employee/pages/EmpLeaveReq'
 import HolidayList from '../hr/pages/HolidayList'
+
 
 const HrRoutes = (
   <Route path='hr'>
@@ -82,9 +93,18 @@ const HrRoutes = (
         <Route path='leave-requests' element={<LeaveRequests />} />
 
         <Route path='payroll' element={<PayRoll />} />
+        
+        <Route path='employee-salary' element={<EmployeeSalary/>} />
+        <Route path='salary-structure' element={<SalaryStructure />} />
+        <Route path='monthly-payroll' element={<MonthlyPayroll />} />
+        <Route path='lop-overtime' element={<LOPOvertimeManagement />} />
+        <Route path='payslip-generation' element={<PayslipGenrateDistribute />} />
+        <Route path='salary-disbursement' element={<SalaryDisbursementTracking />} />
+        <Route path='final-settlement' element={<FinalSettlementProcessing />} />
+        <Route path='payroll-report' element={<PayRollEmployeeReports />} />
+        <Route path='payroll-requests' element={<PayRollApprovalRequests />} />
 
-        <Route path='payslips' element={<PaySlips />} />
-
+ 
         <Route path='reports' element={<Reports />} />
 
         {/* ---------- My Space (HR as an employee) ---------- */}
