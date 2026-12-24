@@ -14,7 +14,8 @@ import {
   Landmark,
   Receipt,
   HandCoins,
-  BriefcaseBusiness
+  BriefcaseBusiness,
+  Wallet
 } from 'lucide-react'
 
 import { NavLink } from 'react-router-dom'
