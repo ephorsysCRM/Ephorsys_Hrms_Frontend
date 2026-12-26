@@ -92,7 +92,7 @@ const HrRoutes = (
 
         <Route path='leave-requests' element={<LeaveRequests />} />
 
-        <Route path='payroll' element={<PayRoll />} />
+        <Route path='payroll' element={<PayRoll/>} />
         
         <Route path='employee-salary' element={<EmployeeSalary/>} />
         <Route path='salary-structure' element={<SalaryStructure />} />
