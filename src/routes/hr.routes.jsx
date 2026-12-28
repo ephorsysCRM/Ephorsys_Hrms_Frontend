@@ -45,6 +45,7 @@ import RegularizationRequests from '../hr/pages/RegularizationRequests'
 import Regularization from '../employee/pages/Regularization'
 import EmpLeaveReq from '../employee/pages/EmpLeaveReq'
 import HolidayList from '../hr/pages/HolidayList'
+import ReviseSalary from '../hr/pages/ReviseSalary'
 
 
 const HrRoutes = (
@@ -104,6 +105,8 @@ const HrRoutes = (
         <Route path='payroll-report' element={<PayRollEmployeeReports />} />
         <Route path='payroll-requests' element={<PayRollApprovalRequests />} />
 
+        <Route path='revise-salary' element={<ReviseSalary/>}/>
+ 
  
         <Route path='reports' element={<Reports />} />
 

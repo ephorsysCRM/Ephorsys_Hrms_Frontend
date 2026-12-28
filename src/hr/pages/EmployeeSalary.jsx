@@ -1,5 +1,6 @@
 
-import React, { useState } from "react";
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import {
   Search,
   Filter,
@@ -15,6 +16,8 @@ import Modal from "../../UI/Modal";
 import EmployeeSalaryModal from "../hrModals/EmployeeSalaryModal";
 
 const EmployeeSalary = () => {
+
+  const navigate = useNavigate();
   const [search, setSearch] = useState("");
   const [department, setDepartment] = useState("All Departments");
   const [selectedEmployee, setSelectedEmployee] = useState(null);
@@ -135,9 +138,10 @@ const EmployeeSalary = () => {
             Export
           </button>
 
-          <button className="flex items-center gap-2 border h-10 px-4 rounded-lg bg-black text-white hover:bg-gray-800">
+          <button className="flex items-center gap-2 border h-10 px-4 rounded-lg bg-black text-white hover:bg-gray-800"
+                  onClick={()=>navigate("/hr/revise-salary")}>
             <Plus size={15} />
-            Request Revision
+            Revise Salary
           </button>
         </div>
       </div>
