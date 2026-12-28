@@ -2,7 +2,7 @@ import React from 'react'
 
 const PayRollApprovalRequests = () => {
   return (
-    <div>PayRollApprovalRequests</div>
+    <div>Payroll Approval Requests</div>
   )
 }
 
