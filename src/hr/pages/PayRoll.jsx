@@ -1,21 +1,18 @@
 
-import React from "react";
 import {
   Users,
   Wallet,
   Banknote,
   Clock,
-  TrendingUp,
-  CalendarDays,
-  ArrowUpRight,
-  ArrowDownRight,
-  FileText,
-  CircleCheck,
-  AlertCircle,
-  MoreHorizontal
+  Eye,
+  Search,
 } from "lucide-react";
+import { useState } from "react";
+import EmployeePayrollViewModal from "../hrModals/EmployeePayrollViewModal";
 
 const PayRoll = () => {
+  const [selectedEmployee, setSelectedEmployee] = useState(null);
+  const [search, setSearch] = useState("");
 
   const stats = [
     {
@@ -79,281 +76,323 @@ const PayRoll = () => {
     },
   ];
 
+  const filteredEmployees = employees.filter((emp) =>
+    `${emp.name} ${emp.id} ${emp.department}`
+      .toLowerCase()
+      .includes(search.toLowerCase())
+  );
+
   return (
-    <div className="w-full min-h-screen bg-white p-5 md:p-8 text-black">
+    <div className="min-h-screen w-full bg-white px-3 py-4 text-black sm:px-5 sm:py-6 lg:px-8 lg:py-8">
 
-      {/* Header */}
+      <div className="mx-auto w-full max-w-7xl">
 
-      <div className="flex flex-col md:flex-row justify-between gap-4 mb-8">
-
-        <div>
-          <p className="text-xs text-gray-500 mb-2">
-            HR MANAGEMENT / PAYROLL
-          </p>
-
-          <h1 className="text-2xl font-bold">
-            Payroll Dashboard
-          </h1>
-
-          <p className="text-sm text-gray-500 mt-1">
-            Manage and monitor your monthly payroll activities.
-          </p>
-        </div>
-
-        <div className="flex gap-3 items-center">
-
-          <select className="border border-gray-300 rounded-lg px-4 py-2 text-sm">
-            <option>December 2026</option>
-            <option>November 2026</option>
-            <option>October 2026</option>
-          </select>
-
-          <button className="bg-black text-white px-5 py-2.5 rounded-lg text-sm hover:bg-gray-800">
-            + Prepare Payroll
-          </button>
-
-        </div>
-      </div>
-
-      {/* Statistics */}
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 mb-8">
-
-        {stats.map((item, index) => {
-
-          const Icon = item.icon;
-
-          return (
-            <div
-              key={index}
-              className="border border-gray-200 rounded-xl p-5 hover:shadow-md transition"
-            >
-
-              <div className="flex justify-between items-center">
-
-                <p className="text-sm text-gray-500">
-                  {item.title}
-                </p>
-
-                <div className="bg-gray-100 p-3 rounded-lg">
-                  <Icon size={20} />
-                </div>
-
-              </div>
-
-              <h2 className="text-2xl font-bold mt-5">
-                {item.value}
-              </h2>
-
-              <p className="text-xs text-gray-500 mt-2">
-                {item.change}
-              </p>
-
-            </div>
-          );
-        })}
-
-      </div>
-
-      {/* Payroll Progress */}
-
-      <div className="grid grid-cols-1 xl:grid-cols-3 gap-6 mb-8">
-
-        <div className="xl:col-span-2 border border-gray-200 rounded-xl p-6">
-
-          <div className="flex justify-between items-center mb-6">
-
-            <div>
-              <h2 className="font-bold text-lg">
-                Payroll Processing
-              </h2>
-
-              <p className="text-xs text-gray-500 mt-1">
-                December 2026 payroll progress
-              </p>
-            </div>
-
-            <span className="text-sm font-semibold">
-              85%
-            </span>
-
-          </div>
-
-          <div className="w-full bg-gray-200 rounded-full h-2.5">
-            <div
-              className="bg-black h-2.5 rounded-full"
-              style={{ width: "85%" }}
-            />
-          </div>
-
-          <div className="grid grid-cols-3 gap-3 mt-6">
-
-            <div>
-              <h3 className="text-xl font-bold">124</h3>
-              <p className="text-xs text-gray-500">Prepared</p>
-            </div>
-
-            <div>
-              <h3 className="text-xl font-bold">08</h3>
-              <p className="text-xs text-gray-500">Pending</p>
-            </div>
-
-            <div>
-              <h3 className="text-xl font-bold">96</h3>
-              <p className="text-xs text-gray-500">Verified</p>
-            </div>
-
-          </div>
-
-        </div>
-
-        {/* Quick Summary */}
-
-        <div className="border border-gray-200 rounded-xl p-6">
-
-          <h2 className="font-bold text-lg mb-5">
-            Payroll Summary
-          </h2>
-
-          <div className="space-y-5">
-
-            <div className="flex justify-between">
-              <span className="text-sm text-gray-500">
-                Total Earnings
-              </span>
-              <b>₹25,95,000</b>
-            </div>
-
-            <div className="flex justify-between">
-              <span className="text-sm text-gray-500">
-                Total Deductions
-              </span>
-              <b>₹2,08,000</b>
-            </div>
-
-            <div className="flex justify-between">
-              <span className="text-sm text-gray-500">
-                LOP Amount
-              </span>
-              <b>₹32,000</b>
-            </div>
-
-            <div className="border-t pt-4 flex justify-between">
-              <span className="font-semibold">
-                Net Payable
-              </span>
-              <b className="text-lg">
-                ₹23,87,000
-              </b>
-            </div>
-
-          </div>
-
-        </div>
-
-      </div>
-
-      {/* Employee Payroll Table */}
-
-      <div className="border border-gray-200 rounded-xl overflow-hidden">
-
-        <div className="p-5 flex flex-col sm:flex-row justify-between gap-3">
+        {/* Header */}
+        <div className="mb-6 flex flex-col gap-4 lg:mb-8 lg:flex-row lg:items-center lg:justify-between">
 
           <div>
-            <h2 className="font-bold text-lg">
-              Employee Payroll Details
-            </h2>
+            <h1 className="text-xl font-bold sm:text-2xl">
+              Payroll Dashboard
+            </h1>
 
-            <p className="text-xs text-gray-500 mt-1">
-              Employee-wise salary preparation overview
+            <p className="mt-1 text-xs text-gray-500 sm:text-sm">
+              Manage and monitor your monthly payroll activities.
             </p>
           </div>
 
-          <input
-            type="text"
-            placeholder="Search employee..."
-            className="border border-gray-300 rounded-lg px-4 py-2 text-sm outline-none focus:border-black"
-          />
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+
+            <select className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-black sm:w-auto">
+              <option>December 2026</option>
+              <option>November 2026</option>
+              <option>October 2026</option>
+            </select>
+
+            <button className="w-full rounded-lg bg-black px-4 py-2.5 text-sm font-medium text-white transition hover:bg-gray-800 sm:w-auto">
+              + Prepare Payroll
+            </button>
+
+          </div>
+        </div>
+
+        {/* Statistics Cards */}
+        <div className="mb-6 grid grid-cols-2 gap-3 sm:mb-8 sm:gap-4 xl:grid-cols-4">
+
+          {stats.map((item, index) => {
+            const Icon = item.icon;
+
+            return (
+              <div
+                key={index}
+                className="min-w-0 rounded-xl border border-gray-200 p-3 transition hover:shadow-md sm:p-4 lg:p-5"
+              >
+
+                <div className="flex items-start justify-between gap-2">
+
+                  <p className="min-w-0 text-[11px] leading-4 text-gray-500 sm:text-sm">
+                    {item.title}
+                  </p>
+
+                  <div className="shrink-0 rounded-lg bg-gray-100 p-2 sm:p-2.5">
+                    <Icon size={17} className="sm:h-5 sm:w-5" />
+                  </div>
+
+                </div>
+
+                <h2 className="mt-3 wrap-break-word text-lg font-bold sm:mt-5 sm:text-2xl">
+                  {item.value}
+                </h2>
+
+                <p className="mt-1 text-[10px] leading-4 text-gray-500 sm:mt-2 sm:text-xs">
+                  {item.change}
+                </p>
+
+              </div>
+            );
+          })}
 
         </div>
 
-        <div className="overflow-x-auto">
+        {/* Payroll Progress & Summary */}
+        <div className="mb-6 grid grid-cols-1 gap-4 sm:mb-8 sm:gap-6 xl:grid-cols-3">
 
-          <table className="w-full text-left">
+          {/* Payroll Progress */}
+          <div className="rounded-xl border border-gray-200 p-4 sm:p-6 xl:col-span-2">
 
-            <thead className="bg-gray-100 text-gray-600 text-xs uppercase">
+            <div className="mb-5 flex items-center justify-between gap-3 sm:mb-6">
 
-              <tr>
-                <th className="p-4">Employee</th>
-                <th className="p-4">Department</th>
-                <th className="p-4">Gross Salary</th>
-                <th className="p-4">Net Salary</th>
-                <th className="p-4">Status</th>
-                <th className="p-4">Action</th>
-              </tr>
+              <div>
+                <h2 className="text-base font-bold sm:text-lg">
+                  Payroll Processing
+                </h2>
 
-            </thead>
+                <p className="mt-1 text-[11px] text-gray-500 sm:text-xs">
+                  December 2026 payroll progress
+                </p>
+              </div>
 
-            <tbody>
+              <span className="shrink-0 text-sm font-semibold sm:text-base">
+                85%
+              </span>
 
-              {employees.map((emp) => (
+            </div>
 
-                <tr
-                  key={emp.id}
-                  className="border-t border-gray-100 hover:bg-gray-50"
-                >
+            <div className="h-2 w-full rounded-full bg-gray-200">
+              <div
+                className="h-2 rounded-full bg-black"
+                style={{ width: "85%" }}
+              />
+            </div>
 
-                  <td className="p-4">
+            <div className="mt-5 grid grid-cols-3 gap-2 sm:mt-6 sm:gap-3">
 
-                    <p className="font-semibold text-sm">
-                      {emp.name}
-                    </p>
+              <div>
+                <h3 className="text-lg font-bold sm:text-xl">124</h3>
+                <p className="text-[11px] text-gray-500 sm:text-xs">
+                  Prepared
+                </p>
+              </div>
 
-                    <p className="text-xs text-gray-500">
-                      {emp.id}
-                    </p>
+              <div>
+                <h3 className="text-lg font-bold sm:text-xl">08</h3>
+                <p className="text-[11px] text-gray-500 sm:text-xs">
+                  Pending
+                </p>
+              </div>
 
-                  </td>
+              <div>
+                <h3 className="text-lg font-bold sm:text-xl">96</h3>
+                <p className="text-[11px] text-gray-500 sm:text-xs">
+                  Verified
+                </p>
+              </div>
 
-                  <td className="p-4 text-sm">
-                    {emp.department}
-                  </td>
+            </div>
 
-                  <td className="p-4 text-sm">
-                    {emp.gross}
-                  </td>
+          </div>
 
-                  <td className="p-4 text-sm font-semibold">
-                    {emp.net}
-                  </td>
+          {/* Payroll Summary */}
+          <div className="rounded-xl border border-gray-200 p-4 sm:p-6">
 
-                  <td className="p-4">
+            <h2 className="mb-5 text-base font-bold sm:text-lg">
+              Payroll Summary
+            </h2>
 
-                    <span className="px-3 py-1 rounded-full text-xs bg-gray-100 border border-gray-300">
-                      {emp.status}
-                    </span>
+            <div className="space-y-4 sm:space-y-5">
 
-                  </td>
+              <div className="flex items-center justify-between gap-3">
+                <span className="text-xs text-gray-500 sm:text-sm">
+                  Total Earnings
+                </span>
+                <b className="shrink-0 text-xs sm:text-sm">
+                  ₹25,95,000
+                </b>
+              </div>
 
-                  <td className="p-4">
+              <div className="flex items-center justify-between gap-3">
+                <span className="text-xs text-gray-500 sm:text-sm">
+                  Total Deductions
+                </span>
+                <b className="shrink-0 text-xs sm:text-sm">
+                  ₹2,08,000
+                </b>
+              </div>
 
-                    <button className="text-sm font-semibold hover:underline">
-                      View
-                    </button>
+              <div className="flex items-center justify-between gap-3">
+                <span className="text-xs text-gray-500 sm:text-sm">
+                  LOP Amount
+                </span>
+                <b className="shrink-0 text-xs sm:text-sm">
+                  ₹32,000
+                </b>
+              </div>
 
-                  </td>
+              <div className="flex items-center justify-between gap-3 border-t pt-4">
+                <span className="text-sm font-semibold">
+                  Net Payable
+                </span>
+                <b className="shrink-0 text-base sm:text-lg">
+                  ₹23,87,000
+                </b>
+              </div>
 
+            </div>
+
+          </div>
+
+        </div>
+
+        {/* Employee Payroll Table */}
+        <div className="overflow-hidden rounded-xl border border-gray-200">
+
+          {/* Table Header */}
+          <div className="flex flex-col gap-3 p-3 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+
+            <div>
+              <h2 className="text-base font-bold sm:text-lg">
+                Employee Payroll Details
+              </h2>
+
+              <p className="mt-1 text-[11px] text-gray-500 sm:text-xs">
+                Employee-wise salary preparation overview
+              </p>
+            </div>
+
+            {/* Search */}
+            <div className="relative w-full sm:w-64">
+              <Search
+                size={17}
+                className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+              />
+
+              <input
+                type="text"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search employee..."
+                className="w-full rounded-lg border border-gray-300 py-2.5 pl-9 pr-3 text-xs outline-none transition focus:border-black sm:text-sm"
+              />
+            </div>
+
+          </div>
+
+          {/* Responsive Table */}
+          <div className="w-full overflow-x-auto">
+
+            <table className="w-full min-w-162.5 text-left">
+
+              <thead className="bg-gray-100 text-[10px] uppercase text-gray-600 sm:text-xs">
+
+                <tr>
+                  <th className="px-3 py-3 sm:px-4 sm:py-4">Employee</th>
+                  <th className="px-3 py-3 sm:px-4 sm:py-4">Department</th>
+                  <th className="px-3 py-3 sm:px-4 sm:py-4">Gross Salary</th>
+                  <th className="px-3 py-3 sm:px-4 sm:py-4">Net Salary</th>
+                  <th className="px-3 py-3 sm:px-4 sm:py-4">Status</th>
+                  <th className="px-3 py-3 sm:px-4 sm:py-4">Action</th>
                 </tr>
 
-              ))}
+              </thead>
 
-            </tbody>
+              <tbody>
 
-          </table>
+                {filteredEmployees.length > 0 ? (
+                  filteredEmployees.map((emp) => (
+
+                    <tr
+                      key={emp.id}
+                      className="border-t border-gray-100 transition hover:bg-gray-50"
+                    >
+
+                      <td className="px-3 py-3 sm:px-4 sm:py-4">
+                        <p className="text-xs font-semibold sm:text-sm">
+                          {emp.name}
+                        </p>
+
+                        <p className="text-[10px] text-gray-500 sm:text-xs">
+                          {emp.id}
+                        </p>
+                      </td>
+
+                      <td className="px-3 py-3 text-xs sm:px-4 sm:py-4 sm:text-sm">
+                        {emp.department}
+                      </td>
+
+                      <td className="px-3 py-3 text-xs sm:px-4 sm:py-4 sm:text-sm">
+                        {emp.gross}
+                      </td>
+
+                      <td className="px-3 py-3 text-xs font-semibold sm:px-4 sm:py-4 sm:text-sm">
+                        {emp.net}
+                      </td>
+
+                      <td className="px-3 py-3 sm:px-4 sm:py-4">
+                        <span className="inline-flex whitespace-nowrap rounded-full border border-gray-300 bg-gray-100 px-2.5 py-1 text-[10px] sm:text-xs">
+                          {emp.status}
+                        </span>
+                      </td>
+
+                      <td className="px-3 py-3 sm:px-4 sm:py-4">
+                        <button
+                          onClick={() => setSelectedEmployee(emp)}
+                          title="View Details"
+                          aria-label={`View ${emp.name} payroll details`}
+                          className="flex h-8 w-8 items-center justify-center rounded-lg border border-gray-300 transition hover:bg-black hover:text-white sm:h-9 sm:w-9"
+                        >
+                          <Eye size={16} strokeWidth={2} />
+                        </button>
+                      </td>
+
+                    </tr>
+
+                  ))
+                ) : (
+                  <tr>
+                    <td
+                      colSpan="6"
+                      className="px-4 py-8 text-center text-sm text-gray-500"
+                    >
+                      No employees found.
+                    </td>
+                  </tr>
+                )}
+
+              </tbody>
+
+            </table>
+
+          </div>
 
         </div>
 
       </div>
+
+      {/* Employee Payroll View Modal */}
+      <EmployeePayrollViewModal
+        isOpen={!!selectedEmployee}
+        onClose={() => setSelectedEmployee(null)}
+        employee={selectedEmployee}
+      />
 
     </div>
   );

@@ -16,8 +16,8 @@ import Modal from "../../UI/Modal";
 import EmployeeSalaryModal from "../hrModals/EmployeeSalaryModal";
 
 const EmployeeSalary = () => {
-
   const navigate = useNavigate();
+
   const [search, setSearch] = useState("");
   const [department, setDepartment] = useState("All Departments");
   const [selectedEmployee, setSelectedEmployee] = useState(null);
@@ -91,9 +91,12 @@ const EmployeeSalary = () => {
   ];
 
   const filteredEmployees = employees.filter((emp) => {
+    const searchValue = search.toLowerCase();
+
     const matchesSearch =
-      emp.name.toLowerCase().includes(search.toLowerCase()) ||
-      emp.id.toLowerCase().includes(search.toLowerCase());
+      emp.name.toLowerCase().includes(searchValue) ||
+      emp.id.toLowerCase().includes(searchValue) ||
+      emp.designation.toLowerCase().includes(searchValue);
 
     const matchesDepartment =
       department === "All Departments" ||
@@ -113,236 +116,308 @@ const EmployeeSalary = () => {
     "Operations",
   ];
 
+  const stats = [
+    {
+      title: "Total Employees",
+      value: "128",
+      change: "Registered employees",
+      icon: Users,
+    },
+    {
+      title: "Average Salary",
+      value: "₹52,500",
+      change: "Monthly average",
+      icon: Wallet,
+    },
+    {
+      title: "Salary Revisions",
+      value: "04",
+      change: "Pending Admin review",
+      icon: TrendingUp,
+    },
+  ];
+
   return (
-    <div className="w-full min-h-screen bg-white p-5 md:p-8 text-black">
+    <div className="min-h-screen w-full bg-white px-3 py-4 text-black sm:px-5 sm:py-6 lg:px-8 lg:py-8">
 
-      {/* Header */}
-      <div className="flex flex-col md:flex-row justify-between gap-4 mb-8">
-        <div>
-          <p className="text-xs text-gray-500 mb-2">
-            HR MANAGEMENT / PAYROLL / EMPLOYEE SALARY
-          </p>
+      <div className="mx-auto w-full max-w-7xl">
 
-          <h1 className="text-2xl font-bold">
-            Employee Salary Details
-          </h1>
+        {/* Header */}
+        <div className="mb-6 flex flex-col gap-4 sm:mb-8 lg:flex-row lg:items-center lg:justify-between">
 
-          <p className="text-sm text-gray-500 mt-1">
-            Manage and review employee salary information.
-          </p>
-        </div>
+          <div>
+            <h1 className="text-xl font-bold sm:text-2xl">
+              Employee Salary Details
+            </h1>
 
-        <div className="flex gap-2">
-          <button className="flex items-center gap-2 border h-10 px-4 rounded-lg hover:bg-gray-50">
-            <Download size={15} />
-            Export
-          </button>
-
-          <button className="flex items-center gap-2 border h-10 px-4 rounded-lg bg-black text-white hover:bg-gray-800"
-                  onClick={()=>navigate("/hr/revise-salary")}>
-            <Plus size={15} />
-            Revise Salary
-          </button>
-        </div>
-      </div>
-
-      {/* Statistics */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-8">
-
-        <div className="border border-gray-200 rounded-xl p-5">
-          <div className="flex justify-between">
-            <p className="text-sm text-gray-500">
-              Total Employees
+            <p className="mt-1 text-xs text-gray-500 sm:text-sm">
+              Manage and review employee salary information.
             </p>
-            <Users size={20} />
           </div>
 
-          <h2 className="text-2xl font-bold mt-4">128</h2>
+          <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
 
-          <p className="text-xs text-gray-500 mt-1">
-            Registered employees
-          </p>
-        </div>
+            <button
+              className="flex w-full items-center justify-center gap-2 rounded-lg border border-gray-300 px-4 py-2.5 text-xs transition hover:bg-gray-50 sm:w-auto sm:text-sm"
+            >
+              <Download size={16} />
+              Export
+            </button>
 
-        <div className="border border-gray-200 rounded-xl p-5">
-          <div className="flex justify-between">
-            <p className="text-sm text-gray-500">
-              Average Salary
-            </p>
-            <Wallet size={20} />
+            <button
+              className="flex w-full items-center justify-center gap-2 rounded-lg bg-black px-4 py-2.5 text-xs text-white transition hover:bg-gray-800 sm:w-auto sm:text-sm"
+              onClick={() => navigate("/hr/revise-salary")}
+            >
+              <Plus size={16} />
+              Revise Salary
+            </button>
+
           </div>
-
-          <h2 className="text-2xl font-bold mt-4">
-            ₹52,500
-          </h2>
-
-          <p className="text-xs text-gray-500 mt-1">
-            Monthly average
-          </p>
         </div>
 
-        <div className="border border-gray-200 rounded-xl p-5">
-          <div className="flex justify-between">
-            <p className="text-sm text-gray-500">
-              Salary Revisions
-            </p>
-            <TrendingUp size={20} />
-          </div>
+        {/* Statistics Cards */}
+        <div className="mb-6 grid grid-cols-2 gap-3 sm:mb-8 sm:grid-cols-3 sm:gap-4 lg:gap-5">
 
-          <h2 className="text-2xl font-bold mt-4">04</h2>
+          {stats.map((item, index) => {
+            const Icon = item.icon;
 
-          <p className="text-xs text-gray-500 mt-1">
-            Pending Admin review
-          </p>
+            return (
+              <div
+                key={index}
+                className={`min-w-0 rounded-xl border border-gray-200 p-2 transition hover:shadow-md sm:p-3 lg:p-4 ${
+                  index === 2 ? "col-span-2 sm:col-span-1" : ""
+                }`}
+              >
+
+                <div className="flex items-start justify-between gap-2">
+
+                  <p className="min-w-0 text-[11px] leading-4 text-gray-500 sm:text-sm">
+                    {item.title}
+                  </p>
+
+                  <div className="shrink-0 rounded-lg bg-gray-100 p-2 sm:p-2.5">
+                    <Icon size={17} className="sm:h-5 sm:w-5" />
+                  </div>
+
+                </div>
+
+                <h2 className="mt-3 wrap-break-word text-lg font-bold sm:mt-5 sm:text-2xl">
+                  {item.value}
+                </h2>
+
+                <p className="mt-1 text-[10px] leading-4 text-gray-500 sm:text-xs">
+                  {item.change}
+                </p>
+
+              </div>
+            );
+          })}
+
         </div>
 
-      </div>
+        {/* Employee Salary Register */}
+        <div className="overflow-hidden rounded-xl border border-gray-200">
 
-      {/* Employee Table */}
-      <div className="border border-gray-200 rounded-xl overflow-hidden">
+          {/* Table Header */}
+          <div className="border-b border-gray-100 p-3 sm:p-5">
 
-        <div className="p-5 border-b border-gray-100">
-          <div className="flex flex-col lg:flex-row justify-between gap-4">
+            <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
 
-            <div>
-              <h2 className="text-lg font-bold">
-                Employee Salary Register
-              </h2>
+              <div>
+                <h2 className="text-base font-bold sm:text-lg">
+                  Employee Salary Register
+                </h2>
 
-              <p className="text-xs text-gray-500 mt-1">
-                Complete employee-wise salary information
-              </p>
-            </div>
-
-            <div className="flex flex-col sm:flex-row gap-3">
-
-              {/* Search */}
-              <div className="relative">
-                <Search
-                  size={17}
-                  className="absolute left-3 top-3 text-gray-400"
-                />
-
-                <input
-                  type="text"
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Search employee..."
-                  className="border border-gray-300 rounded-lg pl-9 pr-3 py-2.5 text-sm w-full outline-none focus:border-black"
-                />
+                <p className="mt-1 text-[11px] text-gray-500 sm:text-xs">
+                  Complete employee-wise salary information
+                </p>
               </div>
 
-              {/* Department Filter */}
-              <div className="relative">
-                <Filter
-                  size={15}
-                  className="absolute left-3 top-3 text-gray-500"
-                />
+              {/* Search and Department Filter */}
+              <div className="flex w-full flex-col gap-2 sm:flex-row lg:w-auto">
 
-                <select
-                  value={department}
-                  onChange={(e) => setDepartment(e.target.value)}
-                  className="border border-gray-300 rounded-lg pl-9 pr-4 py-2.5 text-sm outline-none bg-white w-full"
-                >
-                  {departments.map((dept) => (
-                    <option key={dept} value={dept}>
-                      {dept}
-                    </option>
-                  ))}
-                </select>
-              </div>
+                {/* Search */}
+                <div className="relative w-full sm:min-w-0 sm:flex-1 lg:w-60">
 
-            </div>
-          </div>
-        </div>
+                  <Search
+                    size={17}
+                    className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                  />
 
-        {/* Table */}
-        <div className="overflow-x-auto">
-          <table className="w-full text-left">
+                  <input
+                    type="text"
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                    placeholder="Search employee..."
+                    className="w-full rounded-lg border border-gray-300 py-2.5 pl-9 pr-3 text-xs outline-none transition focus:border-black sm:text-sm"
+                  />
 
-            <thead className="bg-gray-100 text-gray-600 text-xs uppercase">
-              <tr>
-                <th className="p-4">Employee</th>
-                <th className="p-4">Department</th>
-                <th className="p-4">Basic Salary</th>
-                <th className="p-4">Gross Salary</th>
-                <th className="p-4">Net Salary</th>
-                <th className="p-4">Status</th>
-                <th className="p-4">Action</th>
-              </tr>
-            </thead>
+                </div>
 
-            <tbody>
-              {filteredEmployees.map((emp) => (
-                <tr
-                  key={emp.id}
-                  className="border-t border-gray-100 hover:bg-gray-50"
-                >
-                  <td className="p-4">
-                    <p className="font-semibold text-sm">
-                      {emp.name}
-                    </p>
+                {/* Department Filter */}
+                <div className="relative w-full sm:flex-1 lg:w-48">
 
-                    <p className="text-xs text-gray-500">
-                      {emp.id}
-                    </p>
-                  </td>
+                  <Filter
+                    size={15}
+                    className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-500"
+                  />
 
-                  <td className="p-4 text-sm">
-                    {emp.department}
-                  </td>
-
-                  <td className="p-4 text-sm">
-                    {formatCurrency(emp.basic)}
-                  </td>
-
-                  <td className="p-4 text-sm">
-                    {formatCurrency(emp.gross)}
-                  </td>
-
-                  <td className="p-4 text-sm font-semibold">
-                    {formatCurrency(emp.net)}
-                  </td>
-
-                  <td className="p-4">
-                    <span className="border border-gray-300 bg-gray-100 rounded-full px-3 py-1 text-xs">
-                      {emp.status}
-                    </span>
-                  </td>
-
-                  <td className="p-4">
-                    <button
-                      onClick={() => setSelectedEmployee(emp)}
-                      className="border border-gray-300 rounded-lg p-2 hover:bg-black hover:text-white transition"
-                    >
-                      <Eye size={16} />
-                    </button>
-                  </td>
-                </tr>
-              ))}
-
-              {filteredEmployees.length === 0 && (
-                <tr>
-                  <td
-                    colSpan="7"
-                    className="text-center p-8 text-gray-500"
+                  <select
+                    value={department}
+                    onChange={(e) => setDepartment(e.target.value)}
+                    className="w-full appearance-none rounded-lg border border-gray-300 bg-white py-2.5 pl-9 pr-3 text-xs outline-none transition focus:border-black sm:text-sm"
                   >
-                    No employees found.
-                  </td>
+                    {departments.map((dept) => (
+                      <option key={dept} value={dept}>
+                        {dept}
+                      </option>
+                    ))}
+                  </select>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          {/* Responsive Employee Table */}
+          <div className="w-full overflow-x-auto">
+
+            <table className="w-full min-w-190 text-left">
+
+              <thead className="bg-gray-100 text-[10px] uppercase text-gray-600 sm:text-xs">
+
+                <tr>
+                  <th className="px-3 py-3 sm:px-4 sm:py-4">
+                    Employee
+                  </th>
+
+                  <th className="px-3 py-3 sm:px-4 sm:py-4">
+                    Department
+                  </th>
+
+                  <th className="px-3 py-3 sm:px-4 sm:py-4">
+                    Basic Salary
+                  </th>
+
+                  <th className="px-3 py-3 sm:px-4 sm:py-4">
+                    Gross Salary
+                  </th>
+
+                  <th className="px-3 py-3 sm:px-4 sm:py-4">
+                    Net Salary
+                  </th>
+
+                  <th className="px-3 py-3 sm:px-4 sm:py-4">
+                    Status
+                  </th>
+
+                  <th className="px-3 py-3 sm:px-4 sm:py-4">
+                    Action
+                  </th>
                 </tr>
-              )}
-            </tbody>
 
-          </table>
-        </div>
+              </thead>
 
-        <div className="p-4 border-t border-gray-100 text-xs text-gray-500">
-          Showing {filteredEmployees.length} of {employees.length} employees
+              <tbody>
+
+                {filteredEmployees.length > 0 ? (
+                  filteredEmployees.map((emp) => (
+
+                    <tr
+                      key={emp.id}
+                      className="border-t border-gray-100 transition hover:bg-gray-50"
+                    >
+
+                      <td className="px-3 py-3 sm:px-4 sm:py-4">
+
+                        <p className="text-xs font-semibold sm:text-sm">
+                          {emp.name}
+                        </p>
+
+                        <p className="text-[10px] text-gray-500 sm:text-xs">
+                          {emp.id}
+                        </p>
+
+                      </td>
+
+                      <td className="px-3 py-3 text-xs sm:px-4 sm:py-4 sm:text-sm">
+                        {emp.department}
+                      </td>
+
+                      <td className="px-3 py-3 text-xs sm:px-4 sm:py-4 sm:text-sm">
+                        {formatCurrency(emp.basic)}
+                      </td>
+
+                      <td className="px-3 py-3 text-xs sm:px-4 sm:py-4 sm:text-sm">
+                        {formatCurrency(emp.gross)}
+                      </td>
+
+                      <td className="px-3 py-3 text-xs font-semibold sm:px-4 sm:py-4 sm:text-sm">
+                        {formatCurrency(emp.net)}
+                      </td>
+
+                      <td className="px-3 py-3 sm:px-4 sm:py-4">
+
+                        <span
+                          className={`inline-flex whitespace-nowrap rounded-full border px-2.5 py-1 text-[10px] sm:text-xs ${
+                            emp.status === "Active"
+                              ? "border-gray-300 bg-gray-100 text-gray-700"
+                              : "border-amber-200 bg-amber-50 text-amber-700"
+                          }`}
+                        >
+                          {emp.status}
+                        </span>
+
+                      </td>
+
+                      <td className="px-3 py-3 sm:px-4 sm:py-4">
+
+                        <button
+                          onClick={() => setSelectedEmployee(emp)}
+                          title="View Details"
+                          aria-label={`View ${emp.name} salary details`}
+                          className="flex h-8 w-8 items-center justify-center rounded-lg border border-gray-300 transition hover:bg-black hover:text-white sm:h-9 sm:w-9"
+                        >
+                          <Eye size={16} strokeWidth={2} />
+                        </button>
+
+                      </td>
+
+                    </tr>
+
+                  ))
+                ) : (
+
+                  <tr>
+                    <td
+                      colSpan="7"
+                      className="px-4 py-8 text-center text-xs text-gray-500 sm:text-sm"
+                    >
+                      No employees found.
+                    </td>
+                  </tr>
+
+                )}
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          {/* Table Footer */}
+          <div className="border-t border-gray-100 px-3 py-3 text-[11px] text-gray-500 sm:px-4 sm:py-4 sm:text-xs">
+            Showing {filteredEmployees.length} of {employees.length} employees
+          </div>
+
         </div>
 
       </div>
 
-      {/* Existing Reusable Modal */}
+      {/* Existing Reusable Salary Modal */}
       <Modal
         isOpen={!!selectedEmployee}
         onClose={() => setSelectedEmployee(null)}

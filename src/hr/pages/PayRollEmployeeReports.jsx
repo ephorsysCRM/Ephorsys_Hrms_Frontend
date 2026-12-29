@@ -25,7 +25,7 @@ const PayrollEmployeeReport = () => {
   const employees = [
     {
       id: "EMP001",
-      name: "Aarav Sharma",
+      name: "Riya Sharma",
       department: "Engineering",
       designation: "Software Engineer",
       basic: 42000,
@@ -37,7 +37,7 @@ const PayrollEmployeeReport = () => {
     },
     {
       id: "EMP002",
-      name: "Diya Patel",
+      name: "Divya Rout",
       department: "HR",
       designation: "HR Executive",
       basic: 35000,
@@ -61,7 +61,7 @@ const PayrollEmployeeReport = () => {
     },
     {
       id: "EMP004",
-      name: "Meera Nair",
+      name: "Meera Tripathy",
       department: "Operations",
       designation: "Operations Lead",
       basic: 50000,
@@ -73,7 +73,7 @@ const PayrollEmployeeReport = () => {
     },
     {
       id: "EMP005",
-      name: "Ishaan Roy",
+      name: "Ishaan Kishan",
       department: "Engineering",
       designation: "QA Analyst",
       basic: 32000,
@@ -197,10 +197,6 @@ const PayrollEmployeeReport = () => {
       {/* Header */}
       <div className="flex flex-col lg:flex-row justify-between gap-4 mb-8">
         <div>
-          <p className="text-xs text-gray-500 mb-2">
-            HR MANAGEMENT / PAYROLL / REPORTS
-          </p>
-
           <h1 className="text-2xl font-bold">
             Payroll & Employee Reports
           </h1>
@@ -213,8 +209,7 @@ const PayrollEmployeeReport = () => {
         <div className="flex gap-2">
           <button
             onClick={handleExportCSV}
-            className="flex items-center gap-2 border h-10 px-4 rounded-lg hover:bg-gray-50"
-          >
+            className="flex items-center gap-2 border h-10 px-4 rounded-lg hover:bg-gray-50">
             <Download size={15} />
             Export
           </button>
