@@ -20,7 +20,7 @@ import PayrollLop from '../employee/pages/PayrollLop'
 import PayrollBankDetails from '../employee/pages/PayrollBankDetails'
 import PayrollTax from '../employee/pages/PayrollTax'
 import PayrollReimbursement from '../employee/pages/PayrollReimbursement'
-import PayrollFullFinalSettlement from '../admin/pages/PayrollFullFinalSettlement'
+import PayrollFinalSettelment from '../employee/pages/PayrollFinalSettelment'
 
 const EmpRoutes = (
   <Route path='employee'>
@@ -53,7 +53,7 @@ const EmpRoutes = (
         <Route path='bank-details' element={<PayrollBankDetails/>} />
         <Route path='tax-deductions' element={<PayrollTax/>} />
         <Route path='reimbursements' element={<PayrollReimbursement/>} />
-        <Route path='final-settlement' element={<PayrollFullFinalSettlement/>} />
+        <Route path='final-settlement' element={<PayrollFinalSettelment/>} />
 
       </Route>
     </Route>
